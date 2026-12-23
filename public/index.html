@@ -142,15 +142,57 @@
         <div class="results-inner">
           <header class="results-header">
             <div>
-              <p class="results-eyebrow">Within 1 km radius</p>
+              <p class="results-eyebrow" id="resultsEyebrow">Within 1 km radius</p>
               <h2 class="results-title" id="resultsHeading">
                 Places for your next <em>adda</em>
               </h2>
             </div>
-            <p id="status" class="status-bar" data-state="checking" role="status" aria-live="polite">
-              Checking server...
-            </p>
           </header>
+
+          <!-- Search Controls: Area input, geolocation, and radius selector -->
+          <div class="controls" id="searchControls">
+            <input
+              type="text"
+              id="locationInput"
+              class="location-input"
+              placeholder="Enter area (e.g., Park Street, Kolkata)"
+              autocomplete="off"
+              aria-label="Location or area"
+            />
+            <button type="button" id="useLocationBtn" class="control-btn">
+              Use my location
+            </button>
+            <div class="radius-group" role="group" aria-label="Search radius">
+              <button
+                type="button"
+                class="radius-btn active"
+                data-radius="1000"
+                aria-pressed="true"
+              >
+                1 km
+              </button>
+              <button
+                type="button"
+                class="radius-btn"
+                data-radius="2000"
+                aria-pressed="false"
+              >
+                2 km
+              </button>
+              <button
+                type="button"
+                class="radius-btn"
+                data-radius="5000"
+                aria-pressed="false"
+              >
+                5 km
+              </button>
+            </div>
+          </div>
+
+          <p id="status" class="status-bar" data-state="checking" role="status" aria-live="polite">
+            Checking server...
+          </p>
 
           <ul id="cafeList" class="cafe-list" aria-live="polite">
             <li class="cafe-empty">
@@ -168,6 +210,135 @@
         <span>Editorial café discovery · Powered by Express &amp; Google Places</span>
       </div>
     </footer>
+
+    <!-- Cafe Details Side Drawer -->
+    <div class="drawer-backdrop" id="cafeDrawerBackdrop" hidden></div>
+    <aside
+      class="cafe-drawer"
+      id="cafeDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerCafeName"
+      hidden
+    >
+      <div class="drawer-header">
+        <div class="drawer-heading-group">
+          <p class="drawer-eyebrow">Cafe details</p>
+          <h2 class="drawer-title" id="drawerCafeName">Cafe Name</h2>
+        </div>
+        <button
+          type="button"
+          class="drawer-close"
+          id="drawerCloseBtn"
+          aria-label="Close cafe details"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Address & Distance Summary -->
+        <div class="drawer-summary">
+          <p class="drawer-address" id="drawerAddress">Address unavailable</p>
+          <span class="drawer-distance" id="drawerDistance" hidden></span>
+        </div>
+
+        <!-- Smart Quick Link Buttons -->
+        <div class="drawer-quick-links">
+          <a
+            id="drawerMenuLink"
+            class="quick-link quick-link--primary"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Menu &amp; Photos on Google
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            id="drawerMapsLink"
+            class="quick-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Google Maps
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <!-- Live Details from /api/cafe-details -->
+        <section class="drawer-section" aria-labelledby="drawerInfoHeading">
+          <h3 class="drawer-section-title" id="drawerInfoHeading">Details</h3>
+          <p class="drawer-note" id="drawerDetailsStatus" hidden></p>
+          <dl class="drawer-meta-list" id="drawerMetaList"></dl>
+        </section>
+
+        <!-- Community Highlights & Reviews from /api/cafes/:id/community -->
+        <section class="drawer-section" aria-labelledby="drawerCommunityHeading">
+          <div class="drawer-section-head">
+            <h3 class="drawer-section-title" id="drawerCommunityHeading">
+              Community Highlights &amp; Reviews
+            </h3>
+            <span class="drawer-avg-badge" id="drawerAvgRating" hidden></span>
+          </div>
+
+          <div id="drawerDishes" class="drawer-dishes" hidden></div>
+          <div id="drawerCommunityBody" class="drawer-community-body">
+            <p class="drawer-empty">Be the first to recommend a dish or drop a review.</p>
+          </div>
+
+          <!-- Compact Inline Contribution Form -->
+          <form class="community-form" id="communityForm" novalidate>
+            <p class="community-form-title">Share your experience</p>
+
+            <div class="form-row form-row--inline">
+              <div class="star-picker" role="group" aria-label="Star rating">
+                <button type="button" class="star-btn" data-rating="1" aria-label="1 star">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="2" aria-label="2 stars">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="3" aria-label="3 stars">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="4" aria-label="4 stars">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">&#9733;</button>
+                <span class="star-label" id="starRatingLabel">Optional rating</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <input
+                type="text"
+                id="dishNameInput"
+                class="drawer-input"
+                placeholder="Recommended dish (optional)"
+                maxlength="120"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="tag-pills" role="group" aria-label="Dish tag">
+              <button type="button" class="tag-pill" data-tag="Veg" aria-pressed="false">Veg</button>
+              <button type="button" class="tag-pill" data-tag="Non-Veg" aria-pressed="false">Non-Veg</button>
+              <button type="button" class="tag-pill" data-tag="Cake" aria-pressed="false">Cake</button>
+            </div>
+
+            <div class="form-row">
+              <textarea
+                id="reviewTextInput"
+                class="drawer-textarea"
+                rows="3"
+                maxlength="600"
+                placeholder="Short review — vibe, seating, best pour..."
+              ></textarea>
+            </div>
+
+            <p class="community-feedback" id="communityFeedback" role="status" aria-live="polite" hidden></p>
+
+            <button type="submit" class="drawer-submit-btn" id="submitReviewBtn">
+              Post to Adda
+            </button>
+          </form>
+        </section>
+      </div>
+    </aside>
 
     <script>
       (() => {
@@ -252,8 +423,50 @@
         const thumbsContainer = document.getElementById("thumbs");
         const loadCafesBtn = document.getElementById("loadCafes");
         const resultsSection = document.getElementById("resultsSection");
+        const resultsEyebrow = document.getElementById("resultsEyebrow");
+        const locationInput = document.getElementById("locationInput");
+        const useLocationBtn = document.getElementById("useLocationBtn");
+        const radiusButtons = document.querySelectorAll(".radius-btn");
         const statusEl = document.getElementById("status");
         const cafeListEl = document.getElementById("cafeList");
+
+        // Cafe details drawer DOM references
+        const drawerBackdrop = document.getElementById("cafeDrawerBackdrop");
+        const drawer = document.getElementById("cafeDrawer");
+        const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+        const drawerCafeName = document.getElementById("drawerCafeName");
+        const drawerAddress = document.getElementById("drawerAddress");
+        const drawerDistance = document.getElementById("drawerDistance");
+        const drawerMenuLink = document.getElementById("drawerMenuLink");
+        const drawerMapsLink = document.getElementById("drawerMapsLink");
+        const drawerDetailsStatus = document.getElementById("drawerDetailsStatus");
+        const drawerMetaList = document.getElementById("drawerMetaList");
+        const drawerAvgRating = document.getElementById("drawerAvgRating");
+        const drawerDishes = document.getElementById("drawerDishes");
+        const drawerCommunityBody = document.getElementById("drawerCommunityBody");
+        const communityForm = document.getElementById("communityForm");
+        const starButtons = drawer.querySelectorAll(".star-btn");
+        const starRatingLabel = document.getElementById("starRatingLabel");
+        const dishNameInput = document.getElementById("dishNameInput");
+        const tagPills = drawer.querySelectorAll(".tag-pill");
+        const reviewTextInput = document.getElementById("reviewTextInput");
+        const communityFeedback = document.getElementById("communityFeedback");
+        const submitReviewBtn = document.getElementById("submitReviewBtn");
+
+        // Search state
+        let selectedCoords = null; // { lat, lng, label } | null
+        let lastLat = null;
+        let lastLng = null;
+        let lastLocationLabel = "";
+        let selectedRadius = 1000;
+        let activeRequestId = 0;
+
+        // Drawer state
+        let activeCafeId = null;
+        let activeDrawerRequestId = 0;
+        let lastFocusedTrigger = null;
+        let selectedFormRating = null;
+        let selectedFormTag = null;
 
         let activeIndex = 0;
         let cycleTimer = null;
@@ -439,11 +652,16 @@
         // ====================================================================
         // Backend Integration (preserved API contracts)
         // - GET /api/health  -> updates #status on page load
-        // - GET /api/cafes?radius=1000 -> updates #status & renders #cafeList
+        // - GET /api/geocode -> resolves free-text area to { lat, lng, label }
+        // - GET /api/cafes   -> updates #status & renders #cafeList
         // ====================================================================
         function setStatus(message, state) {
           statusEl.textContent = message;
           statusEl.dataset.state = state;
+        }
+
+        function formatRadiusKm(meters) {
+          return `${meters / 1000} km`;
         }
 
         function renderEmptyState(title, detail, isError = false) {
@@ -471,15 +689,16 @@
           }
         }
 
-        function renderCafes(cafes) {
+        function renderCafes(cafes, radiusMeters) {
           if (!cafes.length) {
             renderEmptyState(
               "No cafes found nearby",
-              "Try again later or widen your search radius."
+              "Try a different area or widen your search radius."
             );
             return;
           }
 
+          const radiusText = formatRadiusKm(radiusMeters);
           cafeListEl.replaceChildren();
           const fragment = document.createDocumentFragment();
 
@@ -487,6 +706,12 @@
             const card = document.createElement("li");
             card.className = "cafe-card";
             card.style.animationDelay = `${Math.min(index, 8) * 45}ms`;
+
+            const trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "cafe-card-trigger";
+            trigger.setAttribute("aria-label", `View details for ${cafe.name || "Unnamed cafe"}`);
+            trigger.addEventListener("click", () => openCafeDrawer(cafe, trigger));
 
             const top = document.createElement("div");
 
@@ -503,18 +728,451 @@
             const meta = document.createElement("div");
             meta.className = "cafe-card-meta";
 
-            const typeLabel = document.createElement("span");
-            typeLabel.textContent = "Café";
-
             const distLabel = document.createElement("span");
-            distLabel.textContent = "Within 1 km";
+            distLabel.textContent =
+              typeof cafe.distanceMeters === "number" && Number.isFinite(cafe.distanceMeters)
+                ? formatDistance(cafe.distanceMeters)
+                : `Within ${radiusText}`;
 
-            meta.append(typeLabel, distLabel);
-            card.append(top, meta);
+            const ctaLabel = document.createElement("span");
+            ctaLabel.className = "cafe-card-cta";
+            ctaLabel.textContent = "Details \u2192";
+
+            meta.append(distLabel, ctaLabel);
+            trigger.append(top, meta);
+            card.appendChild(trigger);
             fragment.appendChild(card);
           });
 
           cafeListEl.appendChild(fragment);
+        }
+
+        // Format meter distances concisely for cards & drawer badge.
+        function formatDistance(meters) {
+          if (meters < 1000) return `${Math.round(meters)} m away`;
+          return `${(meters / 1000).toFixed(1)} km away`;
+        }
+
+        // Validate external URLs before assigning to href attributes.
+        function safeHttpUrl(url) {
+          if (typeof url !== "string" || !url.trim()) return null;
+          try {
+            const parsed = new URL(url.trim());
+            return parsed.protocol === "https:" || parsed.protocol === "http:"
+              ? parsed.href
+              : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function updateQuickLinks(name, address) {
+          const queryBase = [name, address].filter(Boolean).join(" ").trim();
+          const menuQuery = `${queryBase} menu`.trim();
+          drawerMenuLink.href = `https://www.google.com/search?q=${encodeURIComponent(menuQuery)}`;
+          drawerMapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryBase)}`;
+        }
+
+        function renderDetailRows(details) {
+          drawerMetaList.replaceChildren();
+          const rows = [
+            { label: "Opening hours", value: details.openingHours },
+            { label: "Cuisine", value: details.cuisine },
+            { label: "Phone", value: details.phone, isPhone: true },
+            { label: "Website", value: safeHttpUrl(details.website), isLink: true },
+          ].filter((item) => Boolean(item.value));
+
+          if (!rows.length) {
+            const empty = document.createElement("p");
+            empty.className = "drawer-note";
+            empty.textContent = "No extra hours or contact details listed for this cafe.";
+            drawerMetaList.appendChild(empty);
+            return;
+          }
+
+          rows.forEach((row) => {
+            const wrap = document.createElement("div");
+            wrap.className = "drawer-meta-row";
+
+            const dt = document.createElement("dt");
+            dt.textContent = row.label;
+
+            const dd = document.createElement("dd");
+            if (row.isLink) {
+              const link = document.createElement("a");
+              link.href = row.value;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.className = "drawer-inline-link";
+              link.textContent = row.value.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+              dd.appendChild(link);
+            } else if (row.isPhone) {
+              const tel = document.createElement("a");
+              tel.href = `tel:${row.value.replace(/[^\d+]/g, "")}`;
+              tel.className = "drawer-inline-link";
+              tel.textContent = row.value;
+              dd.appendChild(tel);
+            } else {
+              dd.textContent = row.value;
+            }
+
+            wrap.append(dt, dd);
+            drawerMetaList.appendChild(wrap);
+          });
+        }
+
+        function makeTagBadge(tag) {
+          const badge = document.createElement("span");
+          badge.className = `community-tag community-tag--${tag.toLowerCase().replace(/[^a-z]/g, "")}`;
+          badge.textContent = tag;
+          return badge;
+        }
+
+        function renderCommunityData(data) {
+          const dishes = Array.isArray(data?.dishes) ? data.dishes : [];
+          const reviews = Array.isArray(data?.reviews) ? data.reviews : [];
+          const avgRating = typeof data?.avgRating === "number" ? data.avgRating : null;
+          const reviewCount = typeof data?.reviewCount === "number" ? data.reviewCount : reviews.length;
+
+          // Average rating pill
+          if (avgRating !== null) {
+            const reviewWord = reviewCount === 1 ? "review" : "reviews";
+            drawerAvgRating.textContent = `\u2605 ${avgRating.toFixed(1)} \u00b7 ${reviewCount} ${reviewWord}`;
+            drawerAvgRating.hidden = false;
+          } else {
+            drawerAvgRating.hidden = true;
+          }
+
+          // Recommended dishes with Veg / Non-Veg / Cake tags
+          drawerDishes.replaceChildren();
+          if (dishes.length) {
+            const heading = document.createElement("p");
+            heading.className = "drawer-sublabel";
+            heading.textContent = "Recommended dishes";
+
+            const list = document.createElement("div");
+            list.className = "drawer-dish-list";
+
+            dishes.forEach((dish) => {
+              const chip = document.createElement("span");
+              chip.className = "dish-chip";
+
+              const nameSpan = document.createElement("span");
+              nameSpan.textContent = dish.name;
+              chip.appendChild(nameSpan);
+
+              if (dish.tag) {
+                chip.appendChild(makeTagBadge(dish.tag));
+              }
+
+              list.appendChild(chip);
+            });
+
+            drawerDishes.append(heading, list);
+            drawerDishes.hidden = false;
+          } else {
+            drawerDishes.hidden = true;
+          }
+
+          // Reviews list or friendly empty prompt
+          drawerCommunityBody.replaceChildren();
+          if (!dishes.length && !reviews.length) {
+            const empty = document.createElement("p");
+            empty.className = "drawer-empty";
+            empty.textContent = "Be the first to recommend a dish or drop a review.";
+            drawerCommunityBody.appendChild(empty);
+            return;
+          }
+
+          if (!reviews.length) return;
+
+          const list = document.createElement("ul");
+          list.className = "review-list";
+
+          reviews.forEach((review) => {
+            const li = document.createElement("li");
+            li.className = "review-card";
+
+            const top = document.createElement("div");
+            top.className = "review-card-top";
+
+            if (typeof review.rating === "number") {
+              const stars = document.createElement("span");
+              stars.className = "review-stars";
+              stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+              stars.textContent =
+                "\u2605".repeat(review.rating) + "\u2606".repeat(Math.max(0, 5 - review.rating));
+              top.appendChild(stars);
+            }
+
+            if (review.tag) {
+              top.appendChild(makeTagBadge(review.tag));
+            }
+
+            if (review.createdAt) {
+              const dateEl = document.createElement("span");
+              dateEl.className = "review-date";
+              const parsedDate = new Date(review.createdAt);
+              if (!Number.isNaN(parsedDate.getTime())) {
+                dateEl.textContent = parsedDate.toLocaleDateString(undefined, {
+                  month: "short",
+                  day: "numeric",
+                });
+                top.appendChild(dateEl);
+              }
+            }
+
+            li.appendChild(top);
+
+            if (review.dishName) {
+              const dishLine = document.createElement("p");
+              dishLine.className = "review-dish";
+              dishLine.textContent = `Dish: ${review.dishName}`;
+              li.appendChild(dishLine);
+            }
+
+            if (review.text) {
+              const textEl = document.createElement("p");
+              textEl.className = "review-text";
+              textEl.textContent = review.text;
+              li.appendChild(textEl);
+            }
+
+            list.appendChild(li);
+          });
+
+          drawerCommunityBody.appendChild(list);
+        }
+
+        function setFormRating(value) {
+          selectedFormRating = value;
+          starButtons.forEach((btn) => {
+            const num = Number(btn.dataset.rating);
+            const active = value !== null && num <= value;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(value === num));
+          });
+          starRatingLabel.textContent = value !== null ? `${value} / 5` : "Optional rating";
+        }
+
+        function setFormTag(tagValue) {
+          selectedFormTag = tagValue;
+          tagPills.forEach((pill) => {
+            const isActive = pill.dataset.tag === tagValue;
+            pill.classList.toggle("is-active", isActive);
+            pill.setAttribute("aria-pressed", String(isActive));
+          });
+        }
+
+        function showCommunityFeedback(message, isError = false) {
+          communityFeedback.textContent = message;
+          communityFeedback.classList.toggle("is-error", isError);
+          communityFeedback.hidden = false;
+        }
+
+        function resetCommunityForm() {
+          setFormRating(null);
+          setFormTag(null);
+          dishNameInput.value = "";
+          reviewTextInput.value = "";
+          communityFeedback.hidden = true;
+          submitReviewBtn.disabled = false;
+        }
+
+        function closeCafeDrawer() {
+          if (drawer.hidden) return;
+          activeDrawerRequestId += 1;
+          activeCafeId = null;
+
+          drawer.classList.remove("is-open");
+          drawerBackdrop.classList.remove("is-open");
+          document.body.classList.remove("drawer-open");
+
+          const hide = () => {
+            if (!drawer.classList.contains("is-open")) {
+              drawer.hidden = true;
+              drawerBackdrop.hidden = true;
+            }
+          };
+
+          if (prefersReducedMotion) {
+            hide();
+          } else {
+            setTimeout(hide, 260);
+          }
+
+          if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+            lastFocusedTrigger.focus();
+            lastFocusedTrigger = null;
+          }
+        }
+
+        async function openCafeDrawer(cafe, triggerEl) {
+          const requestId = ++activeDrawerRequestId;
+          activeCafeId = cafe.id;
+          lastFocusedTrigger = triggerEl || null;
+
+          const baseName = cafe.name || "Unnamed Cafe";
+          const baseAddress =
+            cafe.address && cafe.address !== "Address unavailable" ? cafe.address : "";
+
+          drawerCafeName.textContent = baseName;
+          drawerAddress.textContent = baseAddress || "Address unavailable";
+
+          if (typeof cafe.distanceMeters === "number" && Number.isFinite(cafe.distanceMeters)) {
+            drawerDistance.textContent = formatDistance(cafe.distanceMeters);
+            drawerDistance.hidden = false;
+          } else {
+            drawerDistance.hidden = true;
+          }
+
+          updateQuickLinks(baseName, baseAddress);
+          drawerMetaList.replaceChildren();
+          drawerDetailsStatus.textContent = "Loading live details...";
+          drawerDetailsStatus.hidden = false;
+          drawerAvgRating.hidden = true;
+          drawerDishes.hidden = true;
+          drawerCommunityBody.replaceChildren();
+          const loadingNote = document.createElement("p");
+          loadingNote.className = "drawer-note";
+          loadingNote.textContent = "Loading community highlights...";
+          drawerCommunityBody.appendChild(loadingNote);
+          resetCommunityForm();
+
+          drawerBackdrop.hidden = false;
+          drawer.hidden = false;
+          document.body.classList.add("drawer-open");
+          void drawer.offsetWidth;
+          drawerBackdrop.classList.add("is-open");
+          drawer.classList.add("is-open");
+          drawerCloseBtn.focus();
+
+          // Fetch live cafe details and community highlights in parallel
+          const detailsPromise = fetch(`/api/cafe-details?id=${encodeURIComponent(cafe.id)}`)
+            .then(async (res) => ({ ok: res.ok, data: await readJsonSafe(res) }))
+            .catch(() => ({ ok: false, data: null }));
+
+          const communityPromise = fetch(
+            `/api/cafes/${encodeURIComponent(cafe.id)}/community`
+          )
+            .then(async (res) => ({ ok: res.ok, data: await readJsonSafe(res) }))
+            .catch(() => ({ ok: false, data: null }));
+
+          const [detailsResult, communityResult] = await Promise.all([
+            detailsPromise,
+            communityPromise,
+          ]);
+
+          if (requestId !== activeDrawerRequestId) return;
+
+          if (detailsResult.ok && detailsResult.data) {
+            const d = detailsResult.data;
+            const resolvedName = d.name || baseName;
+            const resolvedAddress = d.address || baseAddress;
+            drawerCafeName.textContent = resolvedName;
+            drawerAddress.textContent = resolvedAddress || "Address unavailable";
+            updateQuickLinks(resolvedName, resolvedAddress);
+            drawerDetailsStatus.hidden = true;
+            renderDetailRows(d);
+          } else {
+            drawerDetailsStatus.textContent =
+              (detailsResult.data && detailsResult.data.error) ||
+              "Live details are unavailable right now.";
+          }
+
+          if (communityResult.ok && communityResult.data) {
+            renderCommunityData(communityResult.data);
+          } else {
+            drawerCommunityBody.replaceChildren();
+            const errNote = document.createElement("p");
+            errNote.className = "drawer-empty";
+            errNote.textContent = "Could not load community highlights right now.";
+            drawerCommunityBody.appendChild(errNote);
+          }
+        }
+
+        // Drawer dismissal handlers
+        drawerCloseBtn.addEventListener("click", closeCafeDrawer);
+        drawerBackdrop.addEventListener("click", closeCafeDrawer);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !drawer.hidden) {
+            closeCafeDrawer();
+          }
+        });
+
+        // Interactive star rating selector (clicking selected star clears it)
+        starButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = Number(btn.dataset.rating);
+            setFormRating(selectedFormRating === val ? null : val);
+          });
+        });
+
+        // Dish tag pill selector (Veg / Non-Veg / Cake)
+        tagPills.forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const tag = pill.dataset.tag;
+            setFormTag(selectedFormTag === tag ? null : tag);
+          });
+        });
+
+        // Community inline form submission
+        communityForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!activeCafeId) return;
+
+          const dishName = dishNameInput.value.trim();
+          const reviewText = reviewTextInput.value.trim();
+
+          if (selectedFormRating === null && !dishName && !reviewText) {
+            showCommunityFeedback("Add a star rating, a dish name, or a short review first.", true);
+            return;
+          }
+
+          submitReviewBtn.disabled = true;
+          communityFeedback.hidden = true;
+          const targetCafeId = activeCafeId;
+
+          try {
+            const res = await fetch(`/api/cafes/${encodeURIComponent(targetCafeId)}/community`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                rating: selectedFormRating,
+                reviewText,
+                dishName,
+                tag: selectedFormTag,
+              }),
+            });
+
+            const data = await readJsonSafe(res);
+            if (!res.ok) {
+              showCommunityFeedback(
+                (data && data.error) || `Could not save contribution (HTTP ${res.status}).`,
+                true
+              );
+              return;
+            }
+
+            if (activeCafeId === targetCafeId) {
+              renderCommunityData(data);
+              resetCommunityForm();
+              showCommunityFeedback("Thanks! Added to Adda community highlights.");
+            }
+          } catch {
+            showCommunityFeedback("Network error. Please try again.", true);
+          } finally {
+            submitReviewBtn.disabled = false;
+          }
+        });
+
+        // Safely parse JSON without throwing on non-JSON error responses.
+        async function readJsonSafe(res) {
+          try {
+            return await res.json();
+          } catch {
+            return null;
+          }
         }
 
         // Health check on initial page load
@@ -531,26 +1189,42 @@
             setStatus("Server unreachable.", "error");
           });
 
-        // Primary CTA: smooth-scroll to #resultsSection and fetch nearby cafes
-        loadCafesBtn.addEventListener("click", async () => {
-          resultsSection.scrollIntoView({
-            behavior: prefersReducedMotion ? "auto" : "smooth",
-            block: "start",
+        // Keep the radius toggle group active state & eyebrow label in sync.
+        function updateRadiusUI(radiusMeters) {
+          radiusButtons.forEach((btn) => {
+            const isActive = Number(btn.dataset.radius) === radiusMeters;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+            btn.disabled = false;
           });
 
+          if (resultsEyebrow) {
+            resultsEyebrow.textContent = `Within ${formatRadiusKm(radiusMeters)} radius`;
+          }
+        }
+
+        // Fetch cafes directly from /api/cafes using coordinates (no geocoding).
+        async function fetchCafesByCoords({ lat, lng, label, radius }) {
+          const requestId = ++activeRequestId;
+          const radiusText = formatRadiusKm(radius);
+
           loadCafesBtn.disabled = true;
-          setStatus("Finding cafes within 1 km...", "loading");
+          setStatus(`Finding cafes within ${radiusText}...`, "loading");
           renderSkeletons(6);
 
           try {
-            const res = await fetch("/api/cafes?radius=1000");
-            let data = null;
-
-            try {
-              data = await res.json();
-            } catch {
-              data = null;
+            const params = new URLSearchParams();
+            if (lat !== null && lng !== null) {
+              params.set("lat", String(lat));
+              params.set("lng", String(lng));
             }
+            params.set("radius", String(radius));
+
+            const res = await fetch(`/api/cafes?${params.toString()}`);
+            const data = await readJsonSafe(res);
+
+            // Ignore stale responses if the user switched radius or searched again
+            if (requestId !== activeRequestId) return;
 
             if (!res.ok) {
               const message = (data && data.error) || `Request failed (HTTP ${res.status}).`;
@@ -560,15 +1234,175 @@
             }
 
             const cafes = Array.isArray(data?.cafes) ? data.cafes : [];
-            const label = cafes.length === 1 ? "cafe" : "cafes";
-            setStatus(`Found ${cafes.length} ${label} within 1 km.`, "ready");
-            renderCafes(cafes);
+            const cafeWord = cafes.length === 1 ? "cafe" : "cafes";
+            const areaLabel = label || "default area";
+            setStatus(
+              `Found ${cafes.length} ${cafeWord} near ${areaLabel} (${radiusText}).`,
+              "ready"
+            );
+            renderCafes(cafes, radius);
           } catch {
+            if (requestId !== activeRequestId) return;
+            const message = "Unable to reach the server. Please try again.";
+            setStatus(message, "error");
+            renderEmptyState("Network error", message, true);
+          } finally {
+            if (requestId === activeRequestId) {
+              loadCafesBtn.disabled = false;
+            }
+            // Always ensure radius toggle buttons remain clickable
+            radiusButtons.forEach((btn) => {
+              btn.disabled = false;
+            });
+          }
+        }
+
+        // Radius toggle selector (1 km / 2 km / 5 km)
+        radiusButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const radius = Number(btn.dataset.radius);
+            if (!Number.isFinite(radius)) return;
+
+            selectedRadius = radius;
+            updateRadiusUI(selectedRadius);
+
+            // Re-fetch immediately using cached coordinates without re-geocoding
+            if (lastLat !== null && lastLng !== null) {
+              fetchCafesByCoords({
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+                radius: selectedRadius,
+              });
+            }
+          });
+        });
+
+        // Geolocation button: populate coords & #locationInput with user's current position
+        useLocationBtn.addEventListener("click", () => {
+          if (!navigator.geolocation) {
+            setStatus("Geolocation is not supported by your browser.", "error");
+            return;
+          }
+
+          useLocationBtn.disabled = true;
+          setStatus("Requesting your current location...", "loading");
+
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              lastLat = position.coords.latitude;
+              lastLng = position.coords.longitude;
+              lastLocationLabel = "Your current location";
+              selectedCoords = {
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+              };
+              locationInput.value = lastLocationLabel;
+              setStatus("Location set to Your current location.", "ready");
+              useLocationBtn.disabled = false;
+            },
+            (err) => {
+              let message = "Unable to retrieve your location.";
+              if (err && err.code === err.PERMISSION_DENIED) {
+                message = "Location permission denied. Enter an area instead.";
+              } else if (err && err.code === err.TIMEOUT) {
+                message = "Location request timed out. Please try again.";
+              }
+              setStatus(message, "error");
+              useLocationBtn.disabled = false;
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+          );
+        });
+
+        // Shared cafe search workflow (used by #loadCafes and Enter in #locationInput)
+        async function searchCafes() {
+          const requestId = ++activeRequestId;
+
+          resultsSection.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start",
+          });
+
+          cafeListEl.replaceChildren();
+          loadCafesBtn.disabled = true;
+
+          try {
+            const query = locationInput.value.trim();
+
+            if (!query) {
+              // Empty input falls back to backend default coordinates
+              selectedCoords = null;
+              lastLat = null;
+              lastLng = null;
+              lastLocationLabel = "";
+            } else if (query !== lastLocationLabel || lastLat === null || lastLng === null) {
+              // Free-text area changed — geocode before querying cafes
+              setStatus(`Looking up "${query}"...`, "loading");
+              renderSkeletons(6);
+
+              const geoRes = await fetch(`/api/geocode?q=${encodeURIComponent(query)}`);
+              const geoData = await readJsonSafe(geoRes);
+
+              if (requestId !== activeRequestId) return;
+
+              if (!geoRes.ok) {
+                const message = (geoData && geoData.error) || `Geocode failed (HTTP ${geoRes.status}).`;
+                setStatus(`Error: ${message}`, "error");
+                renderEmptyState("Could not find location", message, true);
+                return;
+              }
+
+              if (
+                !geoData ||
+                !Number.isFinite(Number(geoData.lat)) ||
+                !Number.isFinite(Number(geoData.lng))
+              ) {
+                const message = "Received invalid coordinates for that location.";
+                setStatus(`Error: ${message}`, "error");
+                renderEmptyState("Could not find location", message, true);
+                return;
+              }
+
+              // Persist last searched coordinates so radius switches skip geocoding
+              lastLat = Number(geoData.lat);
+              lastLng = Number(geoData.lng);
+              lastLocationLabel = geoData.label || query;
+              selectedCoords = {
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+              };
+              locationInput.value = lastLocationLabel;
+            }
+
+            // Delegate cafe lookup (reuses activeRequestId when still current)
+            await fetchCafesByCoords({
+              lat: lastLat,
+              lng: lastLng,
+              label: lastLocationLabel,
+              radius: selectedRadius,
+            });
+          } catch {
+            if (requestId !== activeRequestId) return;
             const message = "Unable to reach the server. Please try again.";
             setStatus(message, "error");
             renderEmptyState("Network error", message, true);
           } finally {
             loadCafesBtn.disabled = false;
+            radiusButtons.forEach((btn) => {
+              btn.disabled = false;
+            });
+          }
+        }
+
+        // Primary CTA & Enter key in #locationInput both trigger searchCafes()
+        loadCafesBtn.addEventListener("click", searchCafes);
+        locationInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            searchCafes();
           }
         });
       })();
