@@ -97,6 +97,7 @@ app.get("/api/cafes", async (req, res) => {
   const limit = radiusKm === 1 ? 20 : radiusKm === 2 ? 50 : 100;
 
   const rawPref = typeof req.query.pref === "string" ? req.query.pref.trim().toLowerCase() : "all";
+  const pref = rawPref;
 
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
     return res.status(400).json({ error: "Valid lat and lng are required." });
@@ -167,9 +168,8 @@ app.get("/api/cafes", async (req, res) => {
       count: cafes.length,
       cafes,
     });
-    const errText = await response.text();
-console.error("Geoapify error:", response.status, errText);
-  } catch {
+  } catch (err) {
+    console.error("Server / Geoapify fetch crash:", err);
     res.status(500).json({ error: "Failed to fetch cafes from Geoapify." });
   }
 });
