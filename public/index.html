@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en" data-mood="roast">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adda — Find Your Café Mood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Minimal Editorial Top Bar -->
+    <header class="topbar">
+      <a class="brand" href="#hero" aria-label="Adda home">
+        Adda<span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#hero">Moods</a>
+        <a class="nav-link nav-link--pill" href="#resultsSection">Nearby Cafes</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Full-Bleed Dark Editorial Hero Slider -->
+      <section class="hero" id="hero" aria-label="Café mood showcase">
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <!-- Giant faded watermark behind the center showcase -->
+        <p class="hero-watermark" id="heroWatermark" aria-hidden="true">ROAST</p>
+
+        <!-- GPU-friendly ambient drifting accents (beans, leaves, sparkles) -->
+        <div class="floating-accents" aria-hidden="true">
+          <!-- Coffee bean -->
+          <span class="accent-item accent-item--bean accent-1">
+            <svg viewBox="0 0 32 32" fill="none">
+              <ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(-24 16 16)" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12.5 5.8C16 12 16 20 19.5 26.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <!-- Botanical leaf -->
+          <span class="accent-item accent-item--leaf accent-2">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M6 26C7 14 14 7 26 6C25 18 18 25 6 26Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M6 26L21 11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+          </span>
+          <!-- 4-point editorial sparkle -->
+          <span class="accent-item accent-item--sparkle accent-3">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" />
+            </svg>
+          </span>
+          <!-- Coffee bean -->
+          <span class="accent-item accent-item--bean accent-4">
+            <svg viewBox="0 0 32 32" fill="none">
+              <ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(32 16 16)" stroke="currentColor" stroke-width="1.5" />
+              <path d="M22.2 6.8C17.5 13 14.5 19 9.8 25.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <!-- Sparkle -->
+          <span class="accent-item accent-item--sparkle accent-5">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L13.9 10.1L22.5 12L13.9 13.9L12 22.5L10.1 13.9L1.5 12L10.1 10.1L12 1.5Z" />
+            </svg>
+          </span>
+          <!-- Botanical leaf -->
+          <span class="accent-item accent-item--leaf accent-6">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 17C11 9 20 8 27 15C21 23 12 24 5 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M5 17H22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <!-- Botanical leaf -->
+          <span class="accent-item accent-item--leaf accent-7">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4C23 10 24 19 16 28C8 19 9 10 16 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M16 7V26" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <!-- Sparkle -->
+          <span class="accent-item accent-item--sparkle accent-8">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- 3-Column Editorial Hero Layout -->
+        <div class="hero-grid">
+          <!-- Left Column: Mood Headline, Description & Primary CTA -->
+          <div class="hero-copy" id="heroCopy">
+            <p class="hero-eyebrow" id="moodEyebrow">Morning Ritual · 01</p>
+            <h1 class="hero-title" id="moodTitle">Velvet <em>Espresso</em></h1>
+            <p class="hero-description" id="moodDescription">
+              Dark-roast pours, crema-topped lattes, and unhurried corners built for long conversations.
+            </p>
+            <button type="button" class="cta-button" id="loadCafes">
+              <span>Find nearby cafes</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Center Column: Pop-In/Out Showcase Orb -->
+          <div class="hero-stage">
+            <div class="orb-frame">
+              <div class="orb-orbit" aria-hidden="true"></div>
+              <!--
+                #drinkOrb supports both emoji placeholders today and crisp <img> photos later.
+                To swap in a real photo, set `imageSrc: "/images/your-drink.jpg"` in the MOODS array below.
+              -->
+              <div class="drink-orb" id="drinkOrb" role="img" aria-label="Espresso and latte cup">
+                <div class="orb-media" id="orbMedia">
+                  <span class="orb-emoji" aria-hidden="true">☕</span>
+                </div>
+              </div>
+            </div>
+            <p class="orb-tag" id="orbTag">Single-origin · Dark Roast</p>
+          </div>
+
+          <!-- Right Column: Mood Picker & Interactive Thumbnails -->
+          <aside class="hero-picker" aria-label="Mood selector">
+            <p class="picker-label">Pick your mood</p>
+            <p class="picker-helper">
+              Tap a pour to shift the palette, or let the hero drift every four seconds.
+            </p>
+            <div class="thumbs" id="thumbs" role="group" aria-label="Café moods"></div>
+          </aside>
+        </div>
+
+        <a class="scroll-hint" href="#resultsSection" aria-label="Scroll to nearby cafes">
+          <span class="scroll-line" aria-hidden="true"></span>
+          <span>Scroll</span>
+        </a>
+      </section>
+
+      <!-- Below-the-Fold Discovery Results -->
+      <section class="results-section" id="resultsSection" aria-labelledby="resultsHeading">
+        <div class="results-inner">
+          <header class="results-header">
+            <div>
+              <p class="results-eyebrow" id="resultsEyebrow">Within 1 km radius</p>
+              <h2 class="results-title" id="resultsHeading">
+                Places for your next <em>adda</em>
+              </h2>
+            </div>
+          </header>
+
+          <!-- Search Controls: Area input, geolocation, and radius selector -->
+          <div class="controls" id="searchControls">
+            <input
+              type="text"
+              id="locationInput"
+              class="location-input"
+              placeholder="Enter area (e.g., Park Street, Kolkata)"
+              autocomplete="off"
+              aria-label="Location or area"
+            />
+            <button type="button" id="useLocationBtn" class="control-btn">
+              Use my location
+            </button>
+            <div class="radius-group" role="group" aria-label="Search radius">
+              <button
+                type="button"
+                class="radius-btn active"
+                data-radius="1000"
+                aria-pressed="true"
+              >
+                1 km
+              </button>
+              <button
+                type="button"
+                class="radius-btn"
+                data-radius="2000"
+                aria-pressed="false"
+              >
+                2 km
+              </button>
+              <button
+                type="button"
+                class="radius-btn"
+                data-radius="5000"
+                aria-pressed="false"
+              >
+                5 km
+              </button>
+            </div>
+          </div>
+
+          
+
+          <p id="status" class="status-bar" data-state="checking" role="status" aria-live="polite">
+            Checking server...
+          </p>
+
+          <ul id="cafeList" class="cafe-list" aria-live="polite">
+            <li class="cafe-empty">
+              <strong>Ready when you are</strong>
+              <span>Click &ldquo;Find nearby cafes&rdquo; above to discover spots within 1 km.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Adda.</span>
+        <span>Editorial café discovery · Powered by Express &amp; Google Places</span>
+      </div>
+    </footer>
+
+    <!-- Cafe Details Side Drawer -->
+    <div class="drawer-backdrop" id="cafeDrawerBackdrop" hidden></div>
+    <aside
+      class="cafe-drawer"
+      id="cafeDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerCafeName"
+      hidden
+    >
+      <div class="drawer-header">
+        <div class="drawer-heading-group">
+          <p class="drawer-eyebrow">Cafe details</p>
+          <h2 class="drawer-title" id="drawerCafeName">Cafe Name</h2>
+        </div>
+        <button
+          type="button"
+          class="drawer-close"
+          id="drawerCloseBtn"
+          aria-label="Close cafe details"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Address & Distance Summary -->
+        <div class="drawer-summary">
+          <p class="drawer-address" id="drawerAddress">Address unavailable</p>
+          <span class="drawer-distance" id="drawerDistance" hidden></span>
+        </div>
+
+        <!-- Smart Quick Link Buttons -->
+        <div class="drawer-quick-links">
+          <a
+            id="drawerMenuLink"
+            class="quick-link quick-link--primary"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Menu &amp; Photos on Google
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            id="drawerMapsLink"
+            class="quick-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Google Maps
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <script>
+      (() => {
+        "use strict";
+
+        // ====================================================================
+        // Mood Definitions
+        // --------------------------------------------------------------------
+        // Each mood drives the page's CSS custom properties (--bg, --accent,
+        // etc.), giant watermark, hero copy, and #drinkOrb visual.
+        // To upgrade from emoji to photography later, fill in `imageSrc` (and
+        // optionally `thumbSrc`) with a path under /public (e.g. "/latte.png").
+        // ====================================================================
+        const MOODS = [
+          {
+            id: "roast",
+            label: "Espresso",
+            shortMeta: "Dark roast & latte",
+            watermark: "ROAST",
+            eyebrow: "Morning Ritual · 01",
+            titleHtml: "Velvet <em>Espresso</em>",
+            description:
+              "Dark-roast pours, crema-topped lattes, and unhurried corners built for long conversations.",
+            tag: "Single-origin · Dark Roast",
+            emoji: "☕",
+            imageSrc: "", // Optional: e.g. "/images/espresso.webp"
+            thumbSrc: "", // Optional: e.g. "/images/espresso-thumb.webp"
+            alt: "Espresso and latte showcase",
+            bg: "#17100c",
+            accent: "#d9a066",
+          },
+          {
+            id: "matcha",
+            label: "Matcha",
+            shortMeta: "Green & plant-forward",
+            watermark: "MATCHA",
+            eyebrow: "Garden Pause · 02",
+            titleHtml: "Whisked <em>Matcha</em>",
+            description:
+              "Stone-ground greens, plant-forward bites, and calm sunlit nooks tucked away from the rush.",
+            tag: "Ceremonial · Deep Green",
+            emoji: "🍵",
+            imageSrc: "", // Optional: e.g. "/images/matcha.webp"
+            thumbSrc: "", // Optional: e.g. "/images/matcha-thumb.webp"
+            alt: "Matcha bowl showcase",
+            bg: "#0c1712",
+            accent: "#9fd18b",
+          },
+          {
+            id: "bakery",
+            label: "Bakery",
+            shortMeta: "Warm cocoa & cakes",
+            watermark: "BAKERY",
+            eyebrow: "Sweet Finish · 03",
+            titleHtml: "Warm <em>Bakery</em>",
+            description:
+              "Flaky viennoiserie, spiced cocoa slices, and oven-warm tables made for lingering together.",
+            tag: "Fresh Baked · Warm Cocoa",
+            emoji: "🍰",
+            imageSrc: "", // Optional: e.g. "/images/bakery.webp"
+            thumbSrc: "", // Optional: e.g. "/images/bakery-thumb.webp"
+            alt: "Bakery cake slice showcase",
+            bg: "#1b1011",
+            accent: "#e89c8a",
+          },
+        ];
+
+        const CYCLE_MS = 4000;
+        const EXIT_SWAP_MS = 210;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // DOM references
+        const root = document.documentElement;
+        const heroWatermark = document.getElementById("heroWatermark");
+        const heroCopy = document.getElementById("heroCopy");
+        const moodEyebrow = document.getElementById("moodEyebrow");
+        const moodTitle = document.getElementById("moodTitle");
+        const moodDescription = document.getElementById("moodDescription");
+        const drinkOrb = document.getElementById("drinkOrb");
+        const orbMedia = document.getElementById("orbMedia");
+        const orbTag = document.getElementById("orbTag");
+        const thumbsContainer = document.getElementById("thumbs");
+        const loadCafesBtn = document.getElementById("loadCafes");
+        const resultsSection = document.getElementById("resultsSection");
+        const resultsEyebrow = document.getElementById("resultsEyebrow");
+        const locationInput = document.getElementById("locationInput");
+        const useLocationBtn = document.getElementById("useLocationBtn");
+        const radiusButtons = document.querySelectorAll(".radius-btn");
+        const prefButtons = document.querySelectorAll(".pref-btn");
+        const statusEl = document.getElementById("status");
+        const cafeListEl = document.getElementById("cafeList");
+
+        // Cafe details drawer DOM references
+        const drawerBackdrop = document.getElementById("cafeDrawerBackdrop");
+        const drawer = document.getElementById("cafeDrawer");
+        const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+        const drawerCafeName = document.getElementById("drawerCafeName");
+        const drawerAddress = document.getElementById("drawerAddress");
+        const drawerDistance = document.getElementById("drawerDistance");
+        const drawerMenuLink = document.getElementById("drawerMenuLink");
+        const drawerMapsLink = document.getElementById("drawerMapsLink");
+
+        // Search state
+        let selectedCoords = null; // { lat, lng, label } | null
+        let lastLat = null;
+        let lastLng = null;
+        let lastLocationLabel = "";
+        let selectedRadius = 1000;
+        let selectedPref = "all";
+        let activeRequestId = 0;
+
+        const PREF_LABELS = {
+          all: "All",
+          veg: "Veg",
+          "non-veg": "Non-Veg",
+          coffee: "Coffee",
+          bakery: "Bakery",
+        };
+
+        // Drawer state
+        let lastFocusedTrigger = null;
+
+        let activeIndex = 0;
+        let cycleTimer = null;
+        let swapTimer = null;
+
+        // Render either an <img> (when configured) or an emoji placeholder inside a container.
+        function renderVisual(container, { src, emoji, alt, imgClass, emojiClass }) {
+          container.replaceChildren();
+          if (src) {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = alt || "";
+            img.className = imgClass;
+            img.decoding = "async";
+            container.appendChild(img);
+          } else {
+            const span = document.createElement("span");
+            span.className = emojiClass;
+            span.textContent = emoji;
+            span.setAttribute("aria-hidden", "true");
+            container.appendChild(span);
+          }
+        }
+
+        // Update #thumbs active ring/border state and restart the active progress line.
+        function updateThumbStates(index) {
+          const buttons = thumbsContainer.querySelectorAll(".thumb-btn");
+          buttons.forEach((btn, i) => {
+            const isActive = i === index;
+            btn.classList.toggle("is-active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+            btn.classList.remove("is-counting");
+
+            if (isActive && !prefersReducedMotion) {
+              // Force reflow so the 4s progress animation restarts cleanly every switch.
+              void btn.offsetWidth;
+              btn.classList.add("is-counting");
+            }
+          });
+        }
+
+        // Apply mood tokens and hero content with spring pop-in/out transition.
+        function applyMood(index, { animate = true } = {}) {
+          const mood = MOODS[index];
+          activeIndex = index;
+
+          // Crossfade CSS custom properties across the whole page.
+          root.setAttribute("data-mood", mood.id);
+          root.style.setProperty("--bg", mood.bg);
+          root.style.setProperty("--accent", mood.accent);
+
+          updateThumbStates(index);
+
+          const commitContent = () => {
+            heroWatermark.textContent = mood.watermark;
+            moodEyebrow.textContent = mood.eyebrow;
+            moodTitle.innerHTML = mood.titleHtml;
+            moodDescription.textContent = mood.description;
+            orbTag.textContent = mood.tag;
+            drinkOrb.setAttribute("aria-label", mood.alt);
+
+            renderVisual(orbMedia, {
+              src: mood.imageSrc,
+              emoji: mood.emoji,
+              alt: mood.alt,
+              imgClass: "orb-img",
+              emojiClass: "orb-emoji",
+            });
+          };
+
+          if (swapTimer) {
+            clearTimeout(swapTimer);
+            swapTimer = null;
+          }
+
+          if (!animate || prefersReducedMotion) {
+            commitContent();
+            return;
+          }
+
+          // Trigger exit animation on orb, copy, watermark, and tag.
+          drinkOrb.classList.remove("is-entering");
+          drinkOrb.classList.add("is-exiting");
+          heroCopy.classList.add("is-switching");
+          heroWatermark.classList.add("is-switching");
+          orbTag.classList.add("is-switching");
+
+          swapTimer = setTimeout(() => {
+            commitContent();
+
+            // Reveal new mood with bouncy spring overshoot on #drinkOrb.
+            drinkOrb.classList.remove("is-exiting");
+            void drinkOrb.offsetWidth;
+            drinkOrb.classList.add("is-entering");
+
+            heroCopy.classList.remove("is-switching");
+            heroWatermark.classList.remove("is-switching");
+            orbTag.classList.remove("is-switching");
+            swapTimer = null;
+          }, EXIT_SWAP_MS);
+        }
+
+        // Start or reset the 4-second auto-cycle timer.
+        function restartAutoCycle() {
+          if (cycleTimer) {
+            clearInterval(cycleTimer);
+            cycleTimer = null;
+          }
+          if (prefersReducedMotion) return;
+
+          cycleTimer = setInterval(() => {
+            const nextIndex = (activeIndex + 1) % MOODS.length;
+            applyMood(nextIndex, { animate: true });
+          }, CYCLE_MS);
+        }
+
+        // Build interactive thumbnail switcher buttons inside #thumbs.
+        function buildThumbnails() {
+          MOODS.forEach((mood, index) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "thumb-btn";
+            btn.dataset.mood = mood.id;
+            btn.setAttribute("aria-label", `Switch mood to ${mood.label}`);
+            btn.setAttribute("aria-pressed", String(index === 0));
+
+            const visual = document.createElement("span");
+            visual.className = "thumb-visual";
+            renderVisual(visual, {
+              src: mood.thumbSrc || mood.imageSrc,
+              emoji: mood.emoji,
+              alt: "",
+              imgClass: "thumb-img",
+              emojiClass: "thumb-emoji",
+            });
+
+            const textWrap = document.createElement("span");
+            textWrap.className = "thumb-text";
+
+            const name = document.createElement("span");
+            name.className = "thumb-name";
+            name.textContent = mood.label;
+
+            const meta = document.createElement("span");
+            meta.className = "thumb-meta";
+            meta.textContent = mood.shortMeta;
+
+            textWrap.append(name, meta);
+            btn.append(visual, textWrap);
+
+            btn.addEventListener("click", () => {
+              if (index !== activeIndex) {
+                applyMood(index, { animate: true });
+              } else {
+                updateThumbStates(index);
+              }
+              // Reset the auto-cycle timer immediately on user selection.
+              restartAutoCycle();
+            });
+
+            thumbsContainer.appendChild(btn);
+          });
+        }
+
+        // Initialize hero slider.
+        buildThumbnails();
+        applyMood(0, { animate: false });
+        restartAutoCycle();
+
+        // Pause cycling smoothly when the browser tab is hidden to avoid jitter on return.
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            if (cycleTimer) {
+              clearInterval(cycleTimer);
+              cycleTimer = null;
+            }
+          } else {
+            updateThumbStates(activeIndex);
+            restartAutoCycle();
+          }
+        });
+
+        // ====================================================================
+        // Backend Integration (preserved API contracts)
+        // - GET /api/health  -> updates #status on page load
+        // - GET /api/geocode -> resolves free-text area to { lat, lng, label }
+        // - GET /api/cafes   -> updates #status & renders #cafeList
+        // ====================================================================
+        function setStatus(message, state) {
+          statusEl.textContent = message;
+          statusEl.dataset.state = state;
+        }
+
+        function formatRadiusKm(meters) {
+          return `${meters / 1000} km`;
+        }
+
+        function renderEmptyState(title, detail, isError = false) {
+          cafeListEl.replaceChildren();
+          const li = document.createElement("li");
+          li.className = isError ? "cafe-empty cafe-empty--error" : "cafe-empty";
+
+          const strong = document.createElement("strong");
+          strong.textContent = title;
+
+          const span = document.createElement("span");
+          span.textContent = detail;
+
+          li.append(strong, span);
+          cafeListEl.appendChild(li);
+        }
+
+        function renderSkeletons(count = 6) {
+          cafeListEl.replaceChildren();
+          for (let i = 0; i < count; i += 1) {
+            const li = document.createElement("li");
+            li.className = "cafe-skeleton";
+            li.setAttribute("aria-hidden", "true");
+            cafeListEl.appendChild(li);
+          }
+        }
+
+        function renderCafes(cafes, radiusMeters, activePref = "all") {
+          if (!cafes.length) {
+            renderEmptyState(
+              "No cafes found nearby",
+              "Try a different area or widen your search radius."
+            );
+            return;
+          }
+
+          const radiusText = formatRadiusKm(radiusMeters);
+          const prefLabel = PREF_LABELS[activePref] || activePref;
+          cafeListEl.replaceChildren();
+          const fragment = document.createDocumentFragment();
+
+          cafes.forEach((cafe, index) => {
+            const isHighlighted = activePref !== "all" && Boolean(cafe.isMatch);
+            const card = document.createElement("li");
+            card.className = isHighlighted ? "cafe-card cafe-card--match" : "cafe-card";
+            card.style.animationDelay = `${Math.min(index, 8) * 45}ms`;
+
+            const trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "cafe-card-trigger";
+            trigger.setAttribute("aria-label", `View details for ${cafe.name || "Unnamed cafe"}`);
+            trigger.addEventListener("click", () => openCafeDrawer(cafe, trigger));
+
+            const top = document.createElement("div");
+
+            const topRow = document.createElement("div");
+            topRow.className = "cafe-card-top";
+
+            const idx = document.createElement("span");
+            idx.className = "cafe-card-index";
+            idx.textContent = String(index + 1).padStart(2, "0");
+            topRow.appendChild(idx);
+
+            if (isHighlighted) {
+              const badge = document.createElement("span");
+              badge.className = "cafe-match-badge";
+              badge.textContent = `Matches ${prefLabel}`;
+              topRow.appendChild(badge);
+            }
+
+            const name = document.createElement("h3");
+            name.className = "cafe-card-name";
+            name.textContent = cafe.name || "Unnamed cafe";
+
+            top.append(topRow, name);
+
+            const meta = document.createElement("div");
+            meta.className = "cafe-card-meta";
+
+            const distLabel = document.createElement("span");
+            distLabel.textContent =
+              typeof cafe.distanceMeters === "number" && Number.isFinite(cafe.distanceMeters)
+                ? formatDistance(cafe.distanceMeters)
+                : `Within ${radiusText}`;
+
+            const ctaLabel = document.createElement("span");
+            ctaLabel.className = "cafe-card-cta";
+            ctaLabel.textContent = "Details \u2192";
+
+            meta.append(distLabel, ctaLabel);
+            trigger.append(top, meta);
+            card.appendChild(trigger);
+            fragment.appendChild(card);
+          });
+
+          cafeListEl.appendChild(fragment);
+        }
+
+        // Format meter distances concisely for cards & drawer badge.
+        function formatDistance(meters) {
+          if (meters < 1000) return `${Math.round(meters)} m away`;
+          return `${(meters / 1000).toFixed(1)} km away`;
+        }
+
+        function updateQuickLinks(name, address) {
+          const queryBase = [name, address].filter(Boolean).join(" ").trim();
+          const menuQuery = `${queryBase} menu`.trim();
+          drawerMenuLink.href = `https://www.google.com/search?q=${encodeURIComponent(menuQuery)}`;
+          drawerMapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryBase)}`;
+        }
+
+        function closeCafeDrawer() {
+          if (drawer.hidden) return;
+
+          drawer.classList.remove("is-open");
+          drawerBackdrop.classList.remove("is-open");
+          document.body.classList.remove("drawer-open");
+
+          const hide = () => {
+            if (!drawer.classList.contains("is-open")) {
+              drawer.hidden = true;
+              drawerBackdrop.hidden = true;
+            }
+          };
+
+          if (prefersReducedMotion) {
+            hide();
+          } else {
+            setTimeout(hide, 260);
+          }
+
+          if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+            lastFocusedTrigger.focus();
+            lastFocusedTrigger = null;
+          }
+        }
+
+        function openCafeDrawer(cafe, triggerEl) {
+          lastFocusedTrigger = triggerEl || null;
+
+          const baseName = cafe.name || "Unnamed Cafe";
+          const baseAddress =
+            cafe.address && cafe.address !== "Address unavailable" ? cafe.address : "";
+
+          drawerCafeName.textContent = baseName;
+          drawerAddress.textContent = baseAddress || "Address unavailable";
+
+          if (typeof cafe.distanceMeters === "number" && Number.isFinite(cafe.distanceMeters)) {
+            drawerDistance.textContent = formatDistance(cafe.distanceMeters);
+            drawerDistance.hidden = false;
+          } else {
+            drawerDistance.hidden = true;
+          }
+
+          updateQuickLinks(baseName, baseAddress);
+
+          drawerBackdrop.hidden = false;
+          drawer.hidden = false;
+          document.body.classList.add("drawer-open");
+          void drawer.offsetWidth;
+          drawerBackdrop.classList.add("is-open");
+          drawer.classList.add("is-open");
+          drawerCloseBtn.focus();
+        }
+
+        // Drawer dismissal handlers
+        drawerCloseBtn.addEventListener("click", closeCafeDrawer);
+        drawerBackdrop.addEventListener("click", closeCafeDrawer);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !drawer.hidden) {
+            closeCafeDrawer();
+          }
+        });
+
+        // Safely parse JSON without throwing on non-JSON error responses.
+        async function readJsonSafe(res) {
+          try {
+            return await res.json();
+          } catch {
+            return null;
+          }
+        }
+
+        // Health check on initial page load
+        fetch("/api/health")
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.hasApiKey) {
+              setStatus("Server up. API key env var detected.", "ready");
+            } else {
+              setStatus("Server up, but GOOGLE_PLACES_API_KEY is missing.", "warn");
+            }
+          })
+          .catch(() => {
+            setStatus("Server unreachable.", "error");
+          });
+
+        // Keep the radius toggle group active state & eyebrow label in sync.
+        function updateRadiusUI(radiusMeters) {
+          radiusButtons.forEach((btn) => {
+            const isActive = Number(btn.dataset.radius) === radiusMeters;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+            btn.disabled = false;
+          });
+
+          if (resultsEyebrow) {
+            resultsEyebrow.textContent = `Within ${formatRadiusKm(radiusMeters)} radius`;
+          }
+        }
+
+        // Keep preference pill active state in sync.
+        function updatePrefUI(prefValue) {
+          prefButtons.forEach((btn) => {
+            const isActive = btn.dataset.pref === prefValue;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+            btn.disabled = false;
+          });
+        }
+
+        // Fetch cafes directly from /api/cafes using coordinates (no geocoding).
+        async function fetchCafesByCoords({ lat, lng, label, radius, pref = selectedPref }) {
+          const requestId = ++activeRequestId;
+          const radiusText = formatRadiusKm(radius);
+
+          loadCafesBtn.disabled = true;
+          setStatus(`Finding cafes within ${radiusText}...`, "loading");
+          renderSkeletons(6);
+
+          try {
+            const params = new URLSearchParams();
+            if (lat !== null && lng !== null) {
+              params.set("lat", String(lat));
+              params.set("lng", String(lng));
+            }
+            params.set("radius", String(radius));
+            params.set("pref", pref);
+
+            const res = await fetch(`/api/cafes?${params.toString()}`);
+            const data = await readJsonSafe(res);
+
+            // Ignore stale responses if the user switched radius/filter or searched again
+            if (requestId !== activeRequestId) return;
+
+            if (!res.ok) {
+              const message = (data && data.error) || `Request failed (HTTP ${res.status}).`;
+              setStatus(`Error: ${message}`, "error");
+              renderEmptyState("Could not load cafes", message, true);
+              return;
+            }
+
+            const cafes = Array.isArray(data?.cafes) ? data.cafes : [];
+            const cafeWord = cafes.length === 1 ? "cafe" : "cafes";
+            const areaLabel = label || "default area";
+            const matchCount =
+              typeof data?.matchCount === "number"
+                ? data.matchCount
+                : cafes.filter((c) => c.isMatch).length;
+            const prefLabel = PREF_LABELS[pref] || pref;
+            const matchSuffix =
+              pref !== "all" ? ` · ${matchCount} matching ${prefLabel} first` : "";
+
+            setStatus(
+              `Found ${cafes.length} ${cafeWord} near ${areaLabel} (${radiusText})${matchSuffix}.`,
+              "ready"
+            );
+            renderCafes(cafes, radius, pref);
+          } catch {
+            if (requestId !== activeRequestId) return;
+            const message = "Unable to reach the server. Please try again.";
+            setStatus(message, "error");
+            renderEmptyState("Network error", message, true);
+          } finally {
+            if (requestId === activeRequestId) {
+              loadCafesBtn.disabled = false;
+            }
+            // Always ensure radius & preference toggle buttons remain clickable
+            radiusButtons.forEach((btn) => {
+              btn.disabled = false;
+            });
+            prefButtons.forEach((btn) => {
+              btn.disabled = false;
+            });
+          }
+        }
+
+        // Preference filter pill bar (All / Veg / Non-Veg / Coffee / Bakery)
+        prefButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pref = btn.dataset.pref;
+            if (!pref) return;
+
+            selectedPref = pref;
+            updatePrefUI(selectedPref);
+
+            // Re-fetch immediately using cached coordinates without re-geocoding
+            if (lastLat !== null && lastLng !== null) {
+              fetchCafesByCoords({
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+                radius: selectedRadius,
+                pref: selectedPref,
+              });
+            }
+          });
+        });
+
+        // Radius toggle selector (1 km / 2 km / 5 km)
+        radiusButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const radius = Number(btn.dataset.radius);
+            if (!Number.isFinite(radius)) return;
+
+            selectedRadius = radius;
+            updateRadiusUI(selectedRadius);
+
+            // Re-fetch immediately using cached coordinates without re-geocoding
+            if (lastLat !== null && lastLng !== null) {
+              fetchCafesByCoords({
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+                radius: selectedRadius,
+                pref: selectedPref,
+              });
+            }
+          });
+        });
+
+        // Geolocation button: populate coords & #locationInput with user's current position
+        useLocationBtn.addEventListener("click", () => {
+          if (!navigator.geolocation) {
+            setStatus("Geolocation is not supported by your browser.", "error");
+            return;
+          }
+
+          useLocationBtn.disabled = true;
+          setStatus("Requesting your current location...", "loading");
+
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              lastLat = position.coords.latitude;
+              lastLng = position.coords.longitude;
+              lastLocationLabel = "Your current location";
+              selectedCoords = {
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+              };
+              locationInput.value = lastLocationLabel;
+              setStatus("Location set to Your current location.", "ready");
+              useLocationBtn.disabled = false;
+            },
+            (err) => {
+              let message = "Unable to retrieve your location.";
+              if (err && err.code === err.PERMISSION_DENIED) {
+                message = "Location permission denied. Enter an area instead.";
+              } else if (err && err.code === err.TIMEOUT) {
+                message = "Location request timed out. Please try again.";
+              }
+              setStatus(message, "error");
+              useLocationBtn.disabled = false;
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+          );
+        });
+
+        // Shared cafe search workflow (used by #loadCafes and Enter in #locationInput)
+        async function searchCafes() {
+          const requestId = ++activeRequestId;
+
+          resultsSection.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start",
+          });
+
+          cafeListEl.replaceChildren();
+          loadCafesBtn.disabled = true;
+
+          try {
+            const query = locationInput.value.trim();
+
+            if (!query) {
+              // Empty input falls back to backend default coordinates
+              selectedCoords = null;
+              lastLat = null;
+              lastLng = null;
+              lastLocationLabel = "";
+            } else if (query !== lastLocationLabel || lastLat === null || lastLng === null) {
+              // Free-text area changed — geocode before querying cafes
+              setStatus(`Looking up "${query}"...`, "loading");
+              renderSkeletons(6);
+
+              const geoRes = await fetch(`/api/geocode?q=${encodeURIComponent(query)}`);
+              const geoData = await readJsonSafe(geoRes);
+
+              if (requestId !== activeRequestId) return;
+
+              if (!geoRes.ok) {
+                const message = (geoData && geoData.error) || `Geocode failed (HTTP ${geoRes.status}).`;
+                setStatus(`Error: ${message}`, "error");
+                renderEmptyState("Could not find location", message, true);
+                return;
+              }
+
+              if (
+                !geoData ||
+                !Number.isFinite(Number(geoData.lat)) ||
+                !Number.isFinite(Number(geoData.lng))
+              ) {
+                const message = "Received invalid coordinates for that location.";
+                setStatus(`Error: ${message}`, "error");
+                renderEmptyState("Could not find location", message, true);
+                return;
+              }
+
+              // Persist last searched coordinates so radius switches skip geocoding
+              lastLat = Number(geoData.lat);
+              lastLng = Number(geoData.lng);
+              lastLocationLabel = geoData.label || query;
+              selectedCoords = {
+                lat: lastLat,
+                lng: lastLng,
+                label: lastLocationLabel,
+              };
+              locationInput.value = lastLocationLabel;
+            }
+
+            // Delegate cafe lookup (reuses activeRequestId when still current)
+            await fetchCafesByCoords({
+              lat: lastLat,
+              lng: lastLng,
+              label: lastLocationLabel,
+              radius: selectedRadius,
+              pref: selectedPref,
+            });
+          } catch {
+            if (requestId !== activeRequestId) return;
+            const message = "Unable to reach the server. Please try again.";
+            setStatus(message, "error");
+            renderEmptyState("Network error", message, true);
+          } finally {
+            loadCafesBtn.disabled = false;
+            radiusButtons.forEach((btn) => {
+              btn.disabled = false;
+            });
+            prefButtons.forEach((btn) => {
+              btn.disabled = false;
+            });
+          }
+        }
+
+        // Primary CTA & Enter key in #locationInput both trigger searchCafes()
+        loadCafesBtn.addEventListener("click", searchCafes);
+        locationInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            searchCafes();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

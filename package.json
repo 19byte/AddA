@@ -1,0 +1,16 @@
+{
+  "name": "adda",
+  "version": "1.0.0",
+  "description": "catch your nearest cafe",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
