@@ -167,6 +167,8 @@ app.get("/api/cafes", async (req, res) => {
       count: cafes.length,
       cafes,
     });
+    const errText = await response.text();
+console.error("Geoapify error:", response.status, errText);
   } catch {
     res.status(500).json({ error: "Failed to fetch cafes from Geoapify." });
   }
