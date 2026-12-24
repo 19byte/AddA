@@ -32,7 +32,8 @@ app.get("/api/geocode", async (req, res) => {
     const response = await fetch(url);
     const data = await response.json();
     if (!response.ok) {
-      return res.status(response.status).json({ error: data.message || "Geocode failed." });
+      console.error("Geoapify geocode error:", response.status, data);
+      return res.status(response.status).json({ error: data.message || "Geocoding failed." });
     }
 
     const feature = data.features?.[0];
@@ -118,6 +119,7 @@ app.get("/api/cafes", async (req, res) => {
     const response = await fetch(url);
     const data = await response.json();
     if (!response.ok) {
+      console.error("Geoapify places error:", response.status, data);
       return res.status(response.status).json({ error: data.message || "Places request failed." });
     }
 
