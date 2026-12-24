@@ -97,7 +97,6 @@ app.get("/api/cafes", async (req, res) => {
   const limit = radiusKm === 1 ? 20 : radiusKm === 2 ? 50 : 100;
 
   const rawPref = typeof req.query.pref === "string" ? req.query.pref.trim().toLowerCase() : "all";
-  const pref = ALLOWED_PREFS.has(rawPref) ? rawPref : "all";
 
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
     return res.status(400).json({ error: "Valid lat and lng are required." });
