@@ -52,28 +52,13 @@ app.get("/api/geocode", async (req, res) => {
   }
 });
 
-
-
-function computeMatchedCategories({ name, categories, cuisines }) {
-  const searchBlob = [name, ...categories, ...cuisines].join(" ").toLowerCase();
-  const vegSafeBlob = searchBlob.replace(/\bnon[\s-]*veg\b/g, " ");
-  const matched = [];
-
-  if (PREF_KEYWORDS.coffee.some((kw) => searchBlob.includes(kw))) {
-    matched.push("coffee");
-  }
-  if (PREF_KEYWORDS.bakery.some((kw) => searchBlob.includes(kw))) {
-    matched.push("bakery");
-  }
-  if (PREF_KEYWORDS.veg.some((kw) => vegSafeBlob.includes(kw))) {
-    matched.push("veg");
-  }
-  if (PREF_KEYWORDS["non-veg"].some((kw) => searchBlob.includes(kw))) {
-    matched.push("non-veg");
-  }
-
-  return matched;
+function computeMatchedCategories() {
+  return [];
 }
+
+
+
+
 
 function compareByDistance(a, b) {
   const distA = typeof a.distanceMeters === "number" && Number.isFinite(a.distanceMeters)
