@@ -52,10 +52,11 @@ app.get("/api/geocode", async (req, res) => {
   }
 });
 
-function computeMatchedCategories() {
-  return [];
+function computeMatchedCategories(place, pref) {
+  const keywords = typeof PREF_KEYWORDS !== "undefined" ? PREF_KEYWORDS : null;
+  if (!keywords) return [];
+  // existing logic...
 }
-
 
 
 
